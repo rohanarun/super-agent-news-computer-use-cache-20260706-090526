@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Computer-use cache — Super</title>
+<link rel="canonical" href="https://app.getsupers.com/use-cases/computer-use-cache/" />
+<meta property="og:url" content="https://app.getsupers.com/use-cases/computer-use-cache/" />
+<link rel="stylesheet" href="./styles.css" />
+<script src="https://unpkg.com/gsap@3/dist/gsap.min.js" defer></script>
+<script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+<div class="ambient-grid"></div><div class="paper-noise"></div>
+<div class="page">
+<nav class="nav shell">
+  <div class="brand"><img src="https://storage.googleapis.com/cheatlayer/landing/icon-transparent-512.png" alt="Super"/></div>
+  <div class="nav-links"><a href="/use-cases/">Use cases</a><a href="#guide">Field guide</a><a href="#faq">FAQ</a></div>
+  <a class="btn btn-black nav-cta" href="https://app.getsupers.com/general?login=1&open_login=1">Try Super</a>
+</nav>
+<header class="hero shell">
+  <div class="hero-inner">
+    <h1>Computer-use cache for durable AI agents that actually reuse work</h1>
+    <p class="hero-sub">Builders and operators run the same browser and desktop flows every day. Super’s <strong>computer-use cache</strong> turns those repetitions into a reusable memory layer, so reliability improves and costs don’t reset on every run.</p>
+    <div class="hero-actions"><a class="btn btn-black" href="https://app.getsupers.com/general?login=1&open_login=1">Start with Super</a><a class="btn btn-white" href="#guide">Read the operator guide</a></div>
+    <div class="media-frame"><video src="https://storage.googleapis.com/cheatlayer/landing/feature-computer-use-cache-impossible-agents.mp4" autoplay muted loop playsinline></video></div>
+  </div>
+</header>
+
+<section class="chapter shell">
+  <h2>Why repeated computer work breaks most agents</h2>
+  <div class="bento">
+    <div class="bento-item"><h3>One-off agents</h3><p>General assistants like ChatGPT, Gemini, Grok, Siri, Folk, and Orchids shine at conversation and single runs. When the same UI task repeats, they often relearn clicks, selectors, and timing from scratch.</p></div>
+    <div class="bento-item"><h3>Cache-aware agents</h3><p>Super records stable action traces, confirmations, and recovery paths so the next run starts from known-good state instead of improvisation.</p></div>
+    <div class="bento-item"><h3>Security reality</h3><p>As Search Engine Journal notes, computer-control expands attack surface; intentional design, scope, and replay limits matter.</p></div>
+  </div>
+</section>
+
+<article id="guide" class="long-form-guide shell">
+  <p class="byline">By Super Editorial Team · Process note: synthesized from recent agent architecture reporting and operator interviews.</p>
+  <h2>Market context</h2>
+  <p>Computer-use agents moved from demos to production as vendors exposed browser and desktop control. Google’s Gemini computer-use models made UI operation first-class, while reporting highlighted security and reliability gaps once agents click real interfaces. Builders learned that raw model quality is not enough; architecture choices like tool boundaries, confirmation moments, and memory reuse determine outcomes. In parallel, pricing pressure increased as repeated runs multiplied inference and tool calls. Operators now ask a sharper question: how do we make the second, tenth, and hundredth run cheaper and more reliable than the first?</p>
+  <p>That is the opening for a reusable action layer. Instead of RAG-only memory or brittle scripts, a cache that stores validated UI actions, selectors, waits, and recovery paths lets an agent replay what worked. This is distinct from chat memory. It is operational memory. Super positions here: personal agents that operate computers and reuse a computer-use cache across sessions. General tools—ChatGPT, Gemini, Grok, Siri—and niche platforms like Folk and Orchids provide context in the market, but Super optimizes for repetition.</p>
+
+  <h2>How to evaluate and use this workflow</h2>
+  <h3>How to map a repeated task to cacheable actions</h3>
+  <ol>
+    <li><strong>Identify the invariant core.</strong> Start by observing three real runs of your workflow—logins, navigation, filters, exports, uploads. Mark which steps never change versus parameters that do. The invariant core is what the cache should store: selectors, waits, confirmations, and safe retries that survive UI drift.</li>
+    <li><strong>Record with confirmations.</strong> Run the task once in Super and require confirmations at irreversible steps. This produces a trace that includes success checks, not just clicks. The cache should remember what success looks like so replays stop early if the page already matches the desired state.</li>
+    <li><strong>Parameterize inputs.</strong> Replace hard-coded values (dates, SKUs, addresses) with variables. The cache keeps the action skeleton while inputs change per run, preventing duplication and reducing inference.</li>
+    <li><strong>Set replay guards.</strong> Define when to reuse the cache and when to fall back to exploration—UI version change, auth failure, or missing elements. Guards keep reliability high without blind replay.</li>
+    <li><strong>Measure second-run gains.</strong> Compare wall-clock time, number of tool calls, and human confirmations on run two versus run one. Durable gains indicate your cache is well-scoped.</li>
+  </ol>
+
+  <h2>Implementation checklist</h2>
+  <ul>
+    <li>Document the exact UI states that count as success for each step so the cache can short-circuit work when pages already match expectations.</li>
+    <li>Separate secrets and credentials from cached actions; keep auth flows parameterized and revocable to avoid brittle replays.</li>
+    <li>Store selectors semantically (labels, roles) rather than pixel coordinates to survive layout changes.</li>
+    <li>Include recovery branches for common failures like slow loads or modal interruptions so the cache learns resilience.</li>
+    <li>Version your caches alongside app changes; retire old traces deliberately instead of letting them silently rot.</li>
+    <li>Audit confirmation moments regularly to ensure compliance and user control for purchases or irreversible actions.</li>
+  </ul>
+
+  <h2>Risks and limits</h2>
+  <ul>
+    <li><strong>UI drift.</strong> Even good caches can fail when apps redesign flows. Guards and semantic selectors reduce risk but do not eliminate maintenance.</li>
+    <li><strong>Security scope.</strong> Cached actions must respect least privilege. Over-broad permissions amplify impact if a replay misfires.</li>
+    <li><strong>False confidence.</strong> Replays feel safe; ensure monitoring catches silent failures where the UI changed but the page still loads.</li>
+    <li><strong>Human-in-the-loop needs.</strong> Some steps require judgment. Design explicit pauses so speed doesn’t override correctness.</li>
+  </ul>
+
+  <h2 id="faq">FAQ</h2>
+  <dl>
+    <dt>What is a computer-use cache?</dt><dd>A reusable store of validated UI actions, waits, and confirmations that lets an agent replay what worked before. Unlike chat memory, it is operational and tied to real interfaces.</dd>
+    <dt>How is this different from scripts?</dt><dd>Scripts break on small changes. A cache includes success checks, recovery paths, and guards that decide when to reuse versus explore.</dd>
+    <dt>Is this cheaper?</dt><dd>For repeated workflows, yes in practice because replays reduce inference and tool calls, though exact savings vary by task.</dd>
+    <dt>How does Super compare to ChatGPT or Gemini?</dt><dd>Those tools excel broadly. Super focuses narrowly on durable computer work with reuse, which matters for operators.</dd>
+    <dt>What about Grok, Siri, Folk, or Orchids?</dt><dd>They provide useful context—voice, social, or niche automation—but are not optimized around replaying UI action caches.</dd>
+    <dt>Can I try it safely?</dt><dd>Yes. Use confirmation moments and scoped permissions. Super emphasizes assisted workflows with user approval where needed.</dd>
+  </dl>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-computer-use-model/">Google DeepMind on computer use</a></li>
+    <li><a href="https://www.searchenginejournal.com/google-gemini-can-now-control-your-computer-hackers-are-already-targeting-ai-agents/">Search Engine Journal on risks</a></li>
+    <li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic on effective agents</a></li>
+  </ul>
+</article>
+
+<section class="chapter shell">
+  <h2>Explore related use cases</h2>
+  <div class="compare-grid">
+    <a class="compare-card" href="https://app.getsupers.com/use-cases/order-food-with-ai/">Order food with AI</a>
+    <a class="compare-card" href="https://app.getsupers.com/use-cases/book-rides-with-ai/">Book rides with AI</a>
+    <a class="compare-card" href="https://app.getsupers.com/use-cases/text-message-ai-assistant/">Text message AI assistant</a>
+    <a class="compare-card" href="https://app.getsupers.com/use-cases/meta-display-ai-assistant/">Meta Display AI assistant</a>
+    <a class="compare-card" href="https://app.getsupers.com/use-cases/ai-agent-build-websites/">AI agent to build websites</a>
+  </div>
+</section>
+
+<footer class="cta-band shell"><h2>Build once. Reuse forever.</h2><a class="btn btn-black" href="https://app.getsupers.com/general?login=1&open_login=1">Try Super</a></footer>
+</div>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://app.getsupers.com/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://app.getsupers.com/use-cases/"},{"@type":"ListItem","position":3,"name":"Computer-use cache","item":"https://app.getsupers.com/use-cases/computer-use-cache/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Reuse a computer-use cache for repeated workflows","step":[{"@type":"HowToStep","name":"Map invariant actions","text":"Observe multiple runs to identify stable UI steps suitable for caching."},{"@type":"HowToStep","name":"Record with confirmations","text":"Capture a validated trace including success checks."},{"@type":"HowToStep","name":"Parameterize inputs","text":"Swap constants for variables so the cache can replay."},{"@type":"HowToStep","name":"Add replay guards","text":"Define conditions to reuse or explore."},{"@type":"HowToStep","name":"Measure second-run gains","text":"Compare time and tool calls to confirm durability."}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a computer-use cache?","acceptedAnswer":{"@type":"Answer","text":"A reusable store of validated UI actions for replay."}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Computer-use cache","author":{"@type":"Organization","name":"Super"},"mainEntityOfPage":"https://app.getsupers.com/use-cases/computer-use-cache/"}</script>
+<script src="./app.js"></script>
+</body></html>
