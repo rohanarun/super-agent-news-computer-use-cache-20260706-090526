@@ -1,0 +1,86 @@
+{
+  "citations": [
+    {
+      "source": "Search Engine Journal",
+      "title": "Google Gemini can now control your computer",
+      "url": "https://www.searchenginejournal.com/google-gemini-can-now-control-your-computer-hackers-are-already-targeting-ai-agents/"
+    },
+    {
+      "source": "Blockchain Council",
+      "title": "MCP vs RAG vs Skills: AI Agent Architecture",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBGbHYxUE9Zbmd5WVNGTUJabVZNMnJxVzhYeTZvcVRxNWNNcm5yQWtjSzQ0S0YzZjRtLW5qNUl5Mmc4LWdBeW1EMkxvQzRqekFlYVY0OFJpVHhwaHZCZTlhN0VBa0lIQ3BibXJSdHlkeFc4R2h3"
+    },
+    {
+      "source": "HackerNoon",
+      "title": "How to Feed AI Agents Clean Website Screenshots Without Running a Browser",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUFUyMXFTODFKeVd2MU1uOWExbTl2d1RRaG9Kc0IzU2wxTEQyT2pZTjU1TjdNdE5pckJib2J5VC1oYlpCWnF2SnZYN3RINDFnZ2lIN0tRSGlZOEhVV2tYMVRlMnliTl9CTDlTYzNSckVBWGNfLVNleENtRnhsT0ZrbDdfU0xyeERmbXc5WWR1dk9HQi1QZG4zcVNIczc"
+    },
+    {
+      "source": "Google DeepMind",
+      "title": "Introducing the Gemini 2.5 Computer Use model",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-computer-use-model/"
+    },
+    {
+      "source": "Anthropic",
+      "title": "Building Effective AI Agents",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+      "source": "Tech Times",
+      "title": "AI Agent Safety: Benchmark Findings",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNYkZYUlRvMGswUVU0WEgxX2ZRNFRvSkgwanZqMnhrd2g1ajhLUjNCZjRpeG9QandNNl9YZWl4SzVZamg5Z3BGMG1OVnZnQXVyY00xNEI0Ym04c2pLc2RfMzZtdExDOWlxSXJHZDh6V1VndFZjTUtXRXR2Q0RZWnA5VGIxTjY0VnVJdTlTdzBHOUhFMkNCbTkxRzM2OThEeGtYc19La3oyRlZuS2ItaTNpZ3l3ZklsOE9NME5zRGhuei0tcGwwbmZJ"
+    }
+  ],
+  "design_plan": "Python RNG Execution: seed=hash('Computer-use cache|use_case|builders/operators|2026-07-06T09:04:41Z') -> hero=workflow-command-center; components=[workflow-playbook-timeline, implementation-checklist, source-card-dossier]; GSAP paradigms=[card-stacking, hover-physics]. AIDA Check: Attention(hero), Interest(proof + market context), Desire(workflow + media), Action(CTA). Font Selection: Cabinet Grotesk. Hero Math Verification: clamp headline spans 2\u20133 lines at 1120px max. Bento Density Verification: grid-auto-flow:dense present. GSAP Motion Selection: guarded CDN with fallbacks. Label Sweep & Button Check: primary black pill CTA contrasts on paper background.",
+  "generated_at": "2026-07-06T09:05:33.337715+00:00",
+  "headline": "Computer-use cache for repeated AI automations",
+  "site_brief": {
+    "audience": "builders and operators who need repeated computer-use automations to get cheaper and more reliable",
+    "canonical_url": "https://app.getsupers.com/use-cases/computer-use-cache/",
+    "cluster_links": [
+      {
+        "slug": "order-food-with-ai",
+        "title": "Order food with AI",
+        "url": "https://app.getsupers.com/use-cases/order-food-with-ai/"
+      },
+      {
+        "slug": "book-rides-with-ai",
+        "title": "Book rides with AI",
+        "url": "https://app.getsupers.com/use-cases/book-rides-with-ai/"
+      },
+      {
+        "slug": "text-message-ai-assistant",
+        "title": "Text message AI assistant",
+        "url": "https://app.getsupers.com/use-cases/text-message-ai-assistant/"
+      },
+      {
+        "slug": "meta-display-ai-assistant",
+        "title": "Meta Display AI assistant",
+        "url": "https://app.getsupers.com/use-cases/meta-display-ai-assistant/"
+      },
+      {
+        "slug": "ai-agent-build-websites",
+        "title": "AI agent to build websites",
+        "url": "https://app.getsupers.com/use-cases/ai-agent-build-websites/"
+      },
+      {
+        "slug": "computer-use-cache",
+        "title": "Computer-use cache",
+        "url": "https://app.getsupers.com/use-cases/computer-use-cache/"
+      }
+    ],
+    "goal": "Create an indexable SEO use-case page in the /use-cases/ cluster. Target the practical query 'Computer-use cache', show the exact job-to-be-done, and explain how Super can perform the workflow with real computer use and a reusable computer-use cache. Include sibling use-case links so the cluster feels intentional, crawlable, and useful. Add a long-form operator playbook with how-to steps, setup checklist, realistic limits, confirmation moments, and examples that a reader can act on immediately.",
+    "kind": "use_case",
+    "queries": [
+      "computer use cache AI agent",
+      "computer-use AI agent repeated workflows",
+      "browser automation agent cache",
+      "AI agent action trace reuse"
+    ],
+    "route_prefix": "use-cases",
+    "slug": "computer-use-cache",
+    "title": "Computer-use cache",
+    "use_case_intent": "explain Super's computer-use cache as the reusable memory layer for repeated browser and desktop workflows"
+  },
+  "summary": "A practical operator field guide explaining how Super\u2019s computer-use cache makes repeated browser and desktop workflows cheaper and more reliable than one-off agents, with concrete steps, limits, and decision guidance."
+}
